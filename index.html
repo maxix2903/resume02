@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxmud Gaziev — Data Analyst · People Analytics · HR</title>
+<meta name="description" content="Махмуд Гозиев — аналитик данных и HR-менеджер из Ташкента. SQL, Python, Power BI, управление удалёнными командами.">
+<meta property="og:title" content="Maxmud Gaziev — Data Analyst · People Analytics · HR">
+<meta property="og:description" content="Аналитика данных + HR + управление командами. Ташкент.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Anton;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Anton;font-display:swap;src:url(assets/fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-display:swap;font-weight:400 700;src:url(assets/fonts/oswald-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--bg:#141412;--bg2:#1c1c19;--red:#c1272d;--red-d:#8f1c21;--cream:#f2efe8;--muted:#a3a198;--line:rgba(242,239,232,.12)}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.display{font-family:Anton,Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.95;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:2rem}
+.skew{display:inline-block;transform:skewX(-8deg)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:1.2rem}
+.eyebrow::before{content:'';width:8px;height:8px;background:var(--red)}
+section{max-width:1160px;margin:0 auto;padding:5.5rem 2rem;position:relative}
+.full{max-width:none}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:60;background:rgba(20,20,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1160px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:1.5rem;height:56px}
+nav .logo{font-family:Anton,Oswald,sans-serif;font-size:18px;letter-spacing:.04em;text-decoration:none;flex:none}
+nav .logo b{color:var(--red);font-weight:400}
+nav .links{display:flex;gap:1.3rem;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .links a:first-child{margin-left:auto}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;font-size:14px;color:var(--muted);text-decoration:none;font-weight:600;padding:6px 0}
+nav .links a:hover{color:var(--cream)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;min-height:calc(100svh - 56px);padding:0;max-width:none}
+.hero-l{padding:3.5rem 4rem;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1px solid var(--line);padding:8px 14px;font-size:14px;font-weight:600}
+.status i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(3.4rem,8vw,6.6rem)}
+.hero h1 .last{color:var(--red)}
+.role{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600}
+.role span{color:var(--red);padding:0 .35em}
+.lead{color:var(--muted);max-width:34em;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:1rem 2.8rem}
+.meta .k{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.meta .v{font-size:17px;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--cream);transition:background .15s,color .15s,transform .15s}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--cream);color:var(--red-d);border-color:var(--cream);transform:translateY(-2px)}
+.hero-r{position:relative;background:var(--bg2) url(assets/hero.jpg) center 15%/cover;filter:grayscale(10%)}
+.flag{position:absolute;top:0;left:0;right:0;background:var(--red);padding:1rem 2rem;display:flex;align-items:center;gap:10px;font-family:Anton,Oswald,sans-serif;font-size:22px;letter-spacing:.05em}
+.flag i{width:9px;height:9px;background:var(--cream)}
+
+/* NUMBERS */
+.nums{background:var(--red)}
+.nums .in{max-width:1160px;margin:0 auto;padding:2.6rem 2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.num b{display:block;font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1;white-space:nowrap}
+.num span{font-size:14px;opacity:.92;display:block;margin-top:8px}
+
+/* ABOUT + SKILLS */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem}
+.about p{font-size:17px;margin-bottom:1rem}
+.about p.m{color:var(--muted);font-size:16px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.sk{background:var(--bg2);padding:1.2rem 1.3rem;border-top:3px solid var(--red)}
+.sk h3{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;margin-bottom:.4rem}
+.sk p{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* EXPERIENCE */
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 2.6rem 2.2rem}
+.job::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--red)}
+.job .when{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+.job h3{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:clamp(1.5rem,3vw,2rem);text-transform:uppercase;line-height:1.05;margin:.25rem 0}
+.job .pos{font-weight:700;margin-bottom:.7rem}
+.job ul{list-style:none;max-width:46em}
+.job li{position:relative;padding-left:1.2rem;margin-bottom:.45rem;color:#dcd9d1}
+.job li::before{content:'';position:absolute;left:0;top:.7em;width:6px;height:2px;background:var(--red)}
+.job.hl{background:var(--red);padding:2rem 2.2rem 2rem 2.2rem;margin:0 0 2.6rem 1.4rem}
+.job.hl::before{left:-28px;top:2.3rem}
+.job.hl .when{color:rgba(242,239,232,.85)}
+.job.hl li{color:var(--cream)}
+.job.hl li::before{background:var(--cream)}
+.job .lnk{display:inline-block;margin-top:.6rem;font-weight:700;font-size:14px}
+.job.last{padding-bottom:0}
+
+/* PROJECTS */
+.prj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);padding:1.6rem;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card .top{display:flex;justify-content:space-between;gap:1rem;font-size:13px;color:var(--muted);font-weight:600}
+.card h3{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05;margin:.7rem 0 .6rem}
+.card p{font-size:15px;color:#d6d3cb;margin-bottom:.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.8rem 0 0}
+.tags span{font-size:12px;padding:4px 10px;border:1px solid var(--line);color:var(--muted)}
+.card .go{margin-top:auto;padding-top:1rem;color:var(--red);font-weight:700;font-size:14px}
+
+/* DESIGN */
+.des{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.d{background:var(--red);overflow:hidden}
+.d div{aspect-ratio:16/10;background-size:cover;background-position:center}
+.d span{display:block;padding:10px 14px;font-family:Anton,Oswald,sans-serif;font-size:16px;text-transform:uppercase}
+.sub{color:var(--muted);margin:-1.2rem 0 2rem;max-width:40em}
+
+/* RECS */
+.recs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.rec{border:1px solid var(--line);padding:1.4rem 1.1rem;cursor:pointer;background:none;text-align:left;color:var(--cream);font:inherit;transition:background .15s,border-color .15s,transform .15s}
+.rec:hover{background:var(--bg2);border-color:var(--red);transform:translateY(-2px)}
+.rec .n{font-family:Anton,Oswald,sans-serif;font-size:13px;color:var(--red)}
+.rec .c{font-family:Anton,Oswald,sans-serif;font-size:19px;margin:.7rem 0 .3rem;text-transform:uppercase;line-height:1.05}
+.rec .r{font-size:13px;color:var(--muted)}
+.rec .v{margin-top:.9rem;font-size:13px;color:var(--red);font-weight:700}
+.lb{position:fixed;inset:0;background:rgba(10,10,9,.93);z-index:200;display:none;align-items:center;justify-content:center;padding:3rem 1.25rem}
+.lb.open{display:flex}
+.lb-in{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;background:var(--cream)}
+.lb-cap{margin-top:1rem;font-size:14px;text-align:center}
+.lb-x{position:absolute;top:18px;right:20px;background:none;border:1px solid var(--line);color:var(--cream);width:44px;height:44px;font-size:20px;cursor:pointer}
+
+/* EDU */
+.edu{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+.ed{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.ed:first-child{padding-top:0}
+.ed .t{font-weight:700;font-size:17px}
+.ed .s{color:var(--muted);font-size:14px}
+.lang{background:var(--bg2);padding:1.5rem}
+.lang h3{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;margin-bottom:1rem}
+.lr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:.9rem;font-size:15px}
+.lr .bar{height:6px;background:var(--line)}
+.lr .bar i{display:block;height:100%;background:var(--red)}
+.lr small{grid-column:2;color:var(--muted);font-size:13px}
+
+/* COVER */
+.cover{display:grid;grid-template-columns:.8fr 1.2fr;padding:0;max-width:none}
+.cover-ph{background:url(assets/cover.jpg) center 20%/cover;min-height:480px}
+.cover-tx{background:var(--red);padding:4rem}
+.cover-tx h3{font-size:22px;line-height:1.35;margin-bottom:1.2rem}
+.cover-tx p,.cover-tx li{font-size:15.5px;margin-bottom:.8rem}
+.cover-tx ul{margin:0 0 1rem 1.2rem}
+.cover-tx li{margin-bottom:.35rem}
+.sign{margin-top:1.2rem;font-weight:700}
+.sign span{display:block;font-weight:400;font-size:14px;opacity:.88}
+
+/* CONTACT */
+.contact{background:var(--bg2);max-width:none}
+.contact .in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.contact h2{font-size:clamp(2.6rem,6vw,4.2rem);margin-bottom:1rem}
+.contact h2 b{color:var(--red);font-weight:400}
+.motto{color:var(--muted);font-size:15px}
+.cbox{background:var(--red);padding:2rem}
+.cr{display:flex;align-items:center;gap:12px;padding:.4rem 0}
+.cr i{font-style:normal;font-size:13px;font-weight:600;opacity:.88;min-width:78px}
+.cr a{flex:1;display:flex;justify-content:space-between;gap:10px;text-decoration:none;font-weight:700;background:rgba(242,239,232,.12);border:1px solid rgba(242,239,232,.4);padding:12px 16px;overflow-wrap:anywhere;transition:background .15s,color .15s}
+.cr a:hover{background:var(--cream);color:var(--red-d)}
+footer{text-align:center;padding:2rem;font-size:13px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0}.hero-r{min-height:62vh;order:-1}
+ .hero-l{padding:2.4rem 1.25rem}
+ .about,.edu{grid-template-columns:1fr;gap:2rem}
+ .recs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .des{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nums .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ section{padding:3.5rem 1.25rem}
+ nav .in{padding:0 1.25rem}
+ .prj,.skills{grid-template-columns:1fr}
+ .job.hl{margin-left:.9rem;padding:1.5rem 1.25rem}.job.hl::before{left:-22px}
+ .cover{grid-template-columns:1fr}.cover-ph{min-height:300px}.cover-tx{padding:2.4rem 1.25rem}
+ .contact .in{grid-template-columns:1fr;gap:2rem}
+ .cbox{padding:1.4rem 1.1rem}.cr{flex-direction:column;align-items:stretch;gap:4px}
+ .flag{padding:.85rem 1.25rem;font-size:18px}
+}
+@media(max-width:460px){.recs{grid-template-columns:1fr}.nums .in{gap:1.4rem}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top">M<b>.</b>G</a>
+  <div class="links">
+    <a href="#about">Обо мне</a><a href="#experience">Опыт</a><a href="#projects">Проекты</a><a href="#recs">Рекомендации</a><a href="#education">Образование</a><a href="#contact">Контакты</a>
+  </div>
+</div></nav>
+
+<section class="hero" id="top">
+  <div class="hero-l">
+    <div class="status"><i></i>Открыт к работе и проектам</div>
+    <div>
+      <h1>Maxmud<br><span class="last skew">Gaziev</span></h1>
+      <p class="role" style="margin-top:1.1rem">Data Analyst<span>·</span>People Analytics<span>·</span>HR</p>
+    </div>
+    <p class="lead">Соединяю аналитику данных и управление людьми: строю дашборды для решений руководства, системы оценки кандидатов и процессы для команд — от найма до отчётности.</p>
+    <div class="meta">
+      <div><div class="k">Город</div><div class="v">Ташкент</div></div>
+      <div><div class="k">Опыт</div><div class="v">5+ лет</div></div>
+      <div><div class="k">Языки</div><div class="v">RU · UZ · EN B2</div></div>
+    </div>
+    <div class="cta">
+      <a class="btn red" href="https://t.me/MaxmudGA" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+      <a class="btn" href="#projects">Смотреть проекты</a>
+    </div>
+  </div>
+  <div class="hero-r" role="img" aria-label="Фото Махмуда Гозиева"><div class="flag"><i></i> MVP</div></div>
+</section>
+
+<div class="nums"><div class="in">
+  <div class="num"><b>15</b><span>специалистов в удалённой команде под моим руководством</span></div>
+  <div class="num"><b>5 000+ $</b><span>проект по данным для заказчика из США</span></div>
+  <div class="num"><b>272</b><span>заведения HoReCa в B2B-анализе для Allmakon</span></div>
+  <div class="num"><b>5 928</b><span>новостных постов в NLP-мониторинге</span></div>
+</div></div>
+
+<section id="about">
+  <div class="eyebrow">Обо мне</div>
+  <h2>Кратко</h2>
+  <div class="about">
+    <div>
+      <p>Аналитик данных с опытом в HR и управлении командами. Прошёл программу Business Intelligence в MAAB Academy (партнёр Microsoft).</p>
+      <p>Руководил удалённой командой до 15 специалистов, которая обрабатывала большие массивы данных для ежегодной отчётности американских благотворительных организаций в IRS. Строю аналитические дашборды для B2B-продаж и мониторинга медиа.</p>
+      <p class="m">Вижу по опыту: чаще всего проблема не в нехватке людей, а в отсутствии системы. Моя задача — превратить сырые данные в понятные выводы, а хаос — в процесс.</p>
+    </div>
+    <div class="skills">
+      <div class="sk"><h3>SQL</h3><p>JOIN, GROUP BY / HAVING, подзапросы, CTE, оконные функции (ROW_NUMBER, RANK, накопительные итоги)</p></div>
+      <div class="sk"><h3>Python</h3><p>Pandas, NumPy — очистка и подготовка данных, ETL; Matplotlib; Jupyter</p></div>
+      <div class="sk"><h3>Power BI</h3><p>Интерактивные дашборды, модель «звезда», Power Query, DAX (CALCULATE, SUMX, time intelligence)</p></div>
+      <div class="sk"><h3>Excel · Sheets</h3><p>Сводные таблицы, XLOOKUP, SUMIFS / COUNTIFS, Power Query, совместная работа</p></div>
+      <div class="sk"><h3>HR</h3><p>Подбор, оценка кандидатов по весовой модели, управление командой, планирование персонала</p></div>
+      <div class="sk"><h3>Инструменты</h3><p>Git / GitHub Pages, Trello, Adobe Creative Cloud; Google Project Management</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="eyebrow">Карьера</div>
+  <h2>Опыт работы</h2>
+  <div class="tl">
+    <div class="job">
+      <div class="when">Март 2023 — Февраль 2025</div>
+      <h3>DIP Animation Studio</h3>
+      <div class="pos">HR-менеджер / проектный менеджер · Ташкент</div>
+      <ul>
+        <li>Подбор и адаптация сотрудников и стажёров, управление персоналом студии</li>
+        <li>Предложил оптимизацию графика: студия перешла на пятидневку без потери эффективности</li>
+        <li>Внедрил систематизацию и архивирование моделей проектов — техническую и организационную часть</li>
+        <li>Вёл проект «Donocha» от старта до сдачи</li>
+      </ul>
+    </div>
+    <div class="job hl">
+      <div class="when">2020 — 2022 · удалённо</div>
+      <h3>Database Uzbekistan</h3>
+      <div class="pos">Руководитель удалённой команды / обработка данных · собственный проект</div>
+      <ul>
+        <li>Построил систему сбора данных для заказчика из США, готовившего ежегодную отчётность благотворительных организаций в IRS</li>
+        <li>Собрал и вёл удалённую команду из 8–15 специалистов, выстроил весь процесс онлайн</li>
+        <li>Обработка и структурирование больших массивов данных по годам, штатам и категориям</li>
+        <li>Проект стоимостью свыше 5 000 USD сдан успешно</li>
+      </ul>
+      <a class="lnk" href="https://www.instagram.com/database_uzbekistan/" target="_blank" rel="noopener">instagram.com/database_uzbekistan ↗</a>
+    </div>
+    <div class="job">
+      <div class="when">2019 — 2020</div>
+      <h3>Studia 5</h3>
+      <div class="pos">Моушн-дизайнер · фриланс</div>
+      <ul>
+        <li>Рекламные ролики и дудл-анимация в Adobe Creative Cloud</li>
+        <li>Координация процессов, контроль сроков, организация внутренней работы</li>
+      </ul>
+    </div>
+    <div class="job last">
+      <div class="when">Ранее</div>
+      <h3>Управление филиалами</h3>
+      <div class="pos">BBK Coffee &amp; Pastry · Caramel Coffee &amp; Pastry · MirLuxe Cleaning Home</div>
+      <ul><li>Менеджер филиала и кофейни — первый управленческий опыт; рекомендательные письма от всех трёх компаний ниже</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow">Портфолио</div>
+  <h2>Аналитические проекты</h2>
+  <div class="prj">
+    <a class="card" href="https://mvpmanagement90-netizen.github.io/Allmakon/" target="_blank" rel="noopener">
+      <div class="top"><span>B2B · продажи</span><span>2026</span></div>
+      <h3>Allmakon Group — B2B Sales Intelligence</h3>
+      <p>Проанализировал 272 заведения HoReCa в Ташкенте и Самарканде, чтобы найти самых перспективных B2B-клиентов.</p>
+      <p>Сегменты Mass / Middle / Premium по терцилям среднего чека и рейтинг потенциала по чеку, оценке и отзывам.</p>
+      <div class="tags"><span>Сбор данных</span><span>Сегментация</span><span>Скоринг</span><span>Дашборд</span></div>
+      <span class="go">Открыть дашборд ↗</span>
+    </a>
+    <a class="card" href="https://mvpmanagement90-netizen.github.io/news_report01/" target="_blank" rel="noopener">
+      <div class="top"><span>NLP · медиа</span><span>2026</span></div>
+      <h3>Social Tension Monitor</h3>
+      <p>5 928 постов Telegram-канала Kun.uz (июль 2025 — август 2026), 2 586 из них классифицированы по 14 категориям социальных проблем.</p>
+      <p>Взвешенный Risk Score (рост, тональность, вовлечённость, эмоциональность, география) и прогноз на 30 дней.</p>
+      <div class="tags"><span>NLP</span><span>Sentiment</span><span>Risk Scoring</span><span>Прогноз</span></div>
+      <span class="go">Открыть отчёт ↗</span>
+    </a>
+    <div class="card">
+      <div class="top"><span>HR · модели</span><span>2025</span></div>
+      <h3>Скоринг кандидатов и калькулятор оплаты</h3>
+      <p>Критерии с весами сводятся в единый % соответствия вакансии — вместо решений «нравится / не нравится».</p>
+      <p>Калькулятор оплаты 3D-аниматора: % ключей × длительность × плотность ключей с тарифной сеткой — точная сумма вместо оценки «на глаз».</p>
+      <div class="tags"><span>Weighted scoring</span><span>Модели расчёта</span></div>
+    </div>
+    <a class="card" href="https://docs.google.com/presentation/d/1cx9yvrPWJrnO7zm0MBARrDfRO1EL4mtm7xmP6SG-mmg/edit?usp=sharing" target="_blank" rel="noopener">
+      <div class="top"><span>Финтех · презентация</span><span>2026</span></div>
+      <h3>FinTech Project</h3>
+      <p>Аналитическая презентация финтех-проекта: выводы и визуализация данных для принятия решений.</p>
+      <div class="tags"><span>Аналитика</span><span>Google Slides</span></div>
+      <span class="go">Открыть презентацию ↗</span>
+    </a>
+  </div>
+</section>
+
+<section id="design">
+  <div class="eyebrow">Креатив</div>
+  <h2>Дизайн и анимация</h2>
+  <p class="sub">Рекламные ролики и визуал для брендов — опыт, который помогает делать отчёты и дашборды понятными с первого взгляда.</p>
+  <div class="des">
+    <div class="d"><div style="background-image:url(assets/p-mosturism.jpg)"></div><span>Mosturism</span></div>
+    <div class="d"><div style="background-image:url(assets/p-rozmetov.jpg)"></div><span>Rozmetov</span></div>
+    <div class="d"><div style="background-image:url(assets/p-monarch.jpg)"></div><span>Monarch Lock</span></div>
+    <div class="d"><div style="background-image:url(assets/p-podcast.jpg)"></div><span>Podcast</span></div>
+    <div class="d"><div style="background-image:url(assets/p-osstem.jpg)"></div><span>Osstem</span></div>
+    <div class="d"><div style="background-image:url(assets/p-kfc.jpg)"></div><span>KFC</span></div>
+    <div class="d"><div style="background-image:url(assets/p-hamkor.jpg)"></div><span>HamkorBank</span></div>
+    <div class="d"><div style="background-image:url(assets/p-farmer.jpg)"></div><span>Farmer Dream's</span></div>
+  </div>
+</section>
+
+<section id="recs">
+  <div class="eyebrow">Отзывы работодателей</div>
+  <h2>Рекомендации</h2>
+  <div class="recs">
+    <button class="rec" data-k="dip"><span class="n">01</span><div class="c">DIP Animation</div><div class="r">HR-менеджер и менеджер проекта</div><div class="v">Читать письмо →</div></button>
+    <button class="rec" data-k="studia5"><span class="n">02</span><div class="c">Studia 5</div><div class="r">Специалист по анимации</div><div class="v">Читать письмо →</div></button>
+    <button class="rec" data-k="bbk"><span class="n">03</span><div class="c">BBK</div><div class="r">Бариста и менеджер филиала</div><div class="v">Читать письмо →</div></button>
+    <button class="rec" data-k="caramel"><span class="n">04</span><div class="c">Caramel</div><div class="r">Менеджер кофейни</div><div class="v">Читать письмо →</div></button>
+    <button class="rec" data-k="mirluxe"><span class="n">05</span><div class="c">MirLuxe</div><div class="r">Менеджер филиала химчистки</div><div class="v">Читать письмо →</div></button>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Рекомендательное письмо">
+    <button class="lb-x" id="lbx" aria-label="Закрыть">✕</button>
+    <div class="lb-in"><img id="lbi" src="" alt="Рекомендательное письмо"><div class="lb-cap" id="lbc"></div></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="eyebrow">Обучение</div>
+  <h2>Образование и языки</h2>
+  <div class="edu">
+    <div>
+      <div class="ed"><div class="t">Business Intelligence &amp; Data Analytics — интенсив</div><div class="s">MAAB Academy · партнёрская программа Microsoft · август 2026</div><div class="s">SQL, Python, Power BI; дашборды и пайплайны данных на реальных проектах</div></div>
+      <div class="ed"><div class="t">Google Project Management: Professional Certificate</div><div class="s">Google · Coursera</div></div>
+    </div>
+    <div class="lang">
+      <h3>Языки</h3>
+      <div class="lr"><span>Русский</span><div class="bar"><i style="width:100%"></i></div><small>свободно, профессиональный уровень</small></div>
+      <div class="lr"><span>Узбекский</span><div class="bar"><i style="width:100%"></i></div><small>свободно, профессиональный уровень</small></div>
+      <div class="lr"><span>Английский</span><div class="bar"><i style="width:70%"></i></div><small>B2 — рабочий уровень</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover">
+  <div class="cover-ph" role="img" aria-label="Фото"></div>
+  <div class="cover-tx">
+    <div class="eyebrow" style="color:rgba(242,239,232,.8)">Сопроводительное письмо</div>
+    <h3>Здравствуйте! Меня зовут Махмуд Гозиев — аналитик данных и HR-специалист из Ташкента.</h3>
+    <p>Чаще всего проблема компании не в нехватке людей, а в отсутствии системы. Без чётких процессов и данных — ошибки, хаос и потеря контроля.</p>
+    <p>Что я делаю:</p>
+    <ul>
+      <li>Нахожу узкие места в процессах</li>
+      <li>Настраиваю сбор и анализ данных, делаю дашборды для контроля показателей</li>
+      <li>Строю прозрачную оценку кандидатов вместо решений «на глаз»</li>
+      <li>Распределяю роли и ответственность, собираю и обучаю команды</li>
+    </ul>
+    <p>Самый показательный кейс — удалённая команда из 15 человек, которую я собрал для американского заказчика: обработка данных для ежегодной отчётности благотворительных организаций США в IRS.</p>
+    <p>Буду рад обсудить, чем могу быть полезен вашей компании.</p>
+    <div class="sign">Махмуд Гозиев<span>Data Analyst · People Analytics · HR</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="in">
+    <div>
+      <div class="eyebrow">Связаться</div>
+      <h2>Контакты<b>.</b></h2>
+      <p class="motto">Si scis propositum, vade et fac — «Если знаешь цель, иди и делай».</p>
+    </div>
+    <div class="cbox">
+      <div class="display" style="font-size:22px;margin-bottom:1rem">Maxmud Gaziev</div>
+      <div class="cr"><i>Telegram</i><a href="https://t.me/MaxmudGA" target="_blank" rel="noopener">@MaxmudGA<span>↗</span></a></div>
+      <div class="cr"><i>Телефон</i><a href="tel:+998909550909">+998 90 955 09 09<span>↗</span></a></div>
+      <div class="cr"><i>Email</i><a href="mailto:mvpmanagement90@gmail.com">mvpmanagement90@gmail.com<span>↗</span></a></div>
+      <div class="cr"><i>LinkedIn</i><a href="https://www.linkedin.com/in/maxmud-gaziev-a0ba61226/" target="_blank" rel="noopener">maxmud-gaziev<span>↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Maxmud Gaziev · Ташкент</footer>
+
+<script>
+{
+const L={
+ dip:["assets/l-dip.jpg","DIP Animation — рекомендательное письмо"],
+ studia5:["assets/l-studia5.jpg","Studia 5 — рекомендательное письмо (tavsiyanoma)"],
+ bbk:["assets/l-bbk.jpg","BBK Coffee & Pastry — рекомендательное письмо"],
+ caramel:["assets/l-caramel.jpg","Caramel Coffee & Pastry — рекомендательное письмо"],
+ mirluxe:["assets/l-mirluxe.jpg","MirLuxe Cleaning Home — рекомендательное письмо"]};
+const lb=document.getElementById("lb"),img=document.getElementById("lbi"),cap=document.getElementById("lbc"),x=document.getElementById("lbx");
+let last=null;
+const open=k=>{const d=L[k];if(!d)return;last=document.activeElement;img.src=d[0];cap.textContent=d[1];lb.classList.add("open");x.focus()};
+const close=()=>{lb.classList.remove("open");img.src="";if(last)last.focus()};
+document.querySelectorAll(".rec").forEach(b=>b.addEventListener("click",()=>open(b.dataset.k)));
+x.addEventListener("click",close);
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("open"))close()});
+}
+</script>
+</body>
+</html>
